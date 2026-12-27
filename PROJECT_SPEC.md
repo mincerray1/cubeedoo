@@ -1,11 +1,11 @@
 # cubeedoo — PROJECT_SPEC.md
 
 > **Status:** Draft for implementation  
-> **Product:** Standalone-first 3×3 speedcubing timer for Wear OS  
+> **Product:** Offline-first, standalone-first 3×3 speedcubing timer for Wear OS  
 > **Primary device:** Samsung Galaxy Watch 6 and newer  
 > **Companion:** Optional Android phone application  
 > **Working name:** cubeedoo  
-> **Last updated:** 2026-12-28 (csTimer benchmark update)
+> **Last updated:** 2026-12-28 (offline-first requirements)
 
 ---
 
@@ -13,7 +13,7 @@
 
 cubeedoo is a watch-first speedcubing application for 3×3×3 solving. It combines a fast manual timer, GAN smart-cube connectivity, official-style scramble generation, cube-state visualization, csTimer-inspired scramble progress/correction, solve reconstruction, automatic method-aware splits, and useful practice statistics.
 
-The watch must remain useful without a phone or internet connection. The phone companion is optional and provides a more comfortable surface for detailed solve review, charts, settings, export/import, and backup.
+The watch must support normal practice without a phone or internet connection, including in airplane mode. Supported GAN cubes connect directly to the watch over Bluetooth, which the user must enable when using a cube in airplane mode. The phone companion is optional and provides a more comfortable surface for detailed solve review, charts, settings, export/import, and backup.
 
 ### 1.1 Product principles
 
@@ -21,7 +21,7 @@ The watch must remain useful without a phone or internet connection. The phone c
 2. **Timing reliability before decoration.** The timer must be responsive, resilient to screen changes, and based on monotonic clocks.
 3. **One cube-state source of truth.** Scramble visualization, smart-cube synchronization, recovery, playback, and method analysis must use the same tested cube model.
 4. **Raw data is valuable.** Preserve original move events and timestamps so analysis can be improved later.
-5. **Offline-first and privacy-friendly.** No account, cloud backend, analytics, or internet dependency is required for core functionality.
+5. **Offline-first and privacy-friendly.** No account, cloud backend, analytics, internet connection, or phone is required for normal practice and locally supported workflows.
 6. **Cute, not cluttered.** Use a friendly pastel visual identity for navigation and summaries, but keep the active timer high-contrast and distraction-free.
 7. **Modular and testable.** Core logic must not depend on Compose UI, Android lifecycle classes, BLE, or Room.
 
@@ -88,20 +88,24 @@ These are product benchmarks, not a promise that every csTimer feature belongs o
 
 The first hardware acceptance list should include representative devices from each protocol family. Expand the list as hardware becomes available.
 
-### 2.2 Standalone behavior
+### 2.2 Offline and standalone behavior
 
-The watch must support the following without a paired phone:
+As their milestones are delivered, the watch must support these workflows without internet or a phone:
 
-- Generate and display 3×3 scrambles.
-- Display the six-face scramble diagram.
-- Run manual timer and inspection.
-- Connect to a supported GAN cube directly over BLE.
-- Record smart-cube moves and solve times.
-- Store solves and sessions locally.
-- Calculate core statistics.
-- Review recent solves in a watch-appropriate format.
+| Workflow | Offline watch requirement |
+|---|---|
+| Manual timing | Timer, inspection, and penalties use the local monotonic clock. |
+| Scrambles | Generate scrambles locally and display notation and six-face diagrams. |
+| GAN smart cubes | Connect directly over BLE to supported devices, record moves, and time solves; Bluetooth must be enabled. |
+| Scramble recovery | Calculate and display correction paths locally using the observed cube state and target state. |
+| Solve review | Store, reconstruct, and replay solves and moves locally. |
+| Methods | Provide CFOP, Roux, ZZ, and custom stages and splits locally; retain the manual fallback and analyzer validation requirements in section 4.6. |
+| Statistics | Calculate personal bests, Ao5, Ao12, Ao100, and other supported statistics locally. |
+| Data and settings | Store and manage solve history, sessions, settings, and custom methods locally. |
 
-The phone app may offer richer visualizations and editing, but must not be a prerequisite for the above.
+These are product requirements, not claims that a feature or GAN model is already implemented or verified. The phone may offer richer visualizations and editing, but must not be a prerequisite for these workflows. Local persistence uses Room/SQLite for structured data and DataStore for simple preferences.
+
+Cloud backup/synchronization and online leaderboards are out of scope for initial releases; if added later, they require internet and must remain optional. Internet-based app updates also require connectivity. Optional local watch-phone synchronization and user-initiated local export/import do not require a cloud service, although watch-phone synchronization requires the devices to communicate.
 
 ---
 
@@ -302,6 +306,7 @@ Acceptance criteria:
 | REP-007 | P1 | Data integrity | If moves do not reconstruct the final cube state, flag the solve for review. |
 
 Playback should initially be implemented using a 2D cube renderer. A 3D renderer is optional and must not block the first reconstruction release.
+The watch must provide offline reconstruction and playback controls; the phone may provide a larger, more detailed view.
 
 ### 4.6 Solving methods and stage splits
 
@@ -320,6 +325,7 @@ Requirements:
 - Manual correction is always available.
 - Analyzer confidence and detection source are stored.
 - No analyzer may fabricate a split when it cannot confidently identify the transition.
+- Method selection, custom method/stage management, and available manual split correction must be usable on the watch offline.
 
 **CFOP analysis details**
 - Cross complete: all four cross edges are correctly solved relative to the chosen cross color and center orientation.
@@ -529,7 +535,7 @@ interface ScrambleProvider {
 - Parsed move list.
 - Resulting target cube state or a reproducible way to derive it.
 
-Use TNoodle's 3×3 scrambler implementation. Before distribution:
+Bundle TNoodle's 3×3 scrambler implementation and any required runtime resources with the watch app so generation works without a network API, phone, or runtime download. Before distribution:
 1. Inspect the exact repository/module and dependency licenses.
 2. Identify transitive dependencies and their licenses.
 3. Determine whether the intended distribution model can comply with the applicable license.
@@ -818,7 +824,7 @@ When a user loses track of a scramble, the app reads the current GAN cube state 
 8. Recompute or advance guidance after each confirmed move.
 9. Finish only when the live cube state matches the target state.
 
-Use a proven 3×3 solver (e.g. a Kociemba two-phase implementation) behind a `CubeSolver` interface. Confirm license and performance before selecting a library.
+Bundle a proven 3×3 solver (e.g. a Kociemba two-phase implementation) and its required runtime resources with the watch app behind a `CubeSolver` interface. Recovery must not depend on a remote solver, phone, or runtime download. Confirm license, on-watch storage, and performance before selecting a library.
 
 ### 7.3 Recovery acceptance criteria
 
@@ -951,6 +957,7 @@ Do not silently mix DNF, interrupted, deleted, or incomplete solves into average
 Watch:
 - Current Ao5/Ao12.
 - Best Ao5/Ao12.
+- Current and best Ao100 once advanced statistics are delivered.
 - Best single.
 - Session mean.
 - Last 5 solves.
@@ -1083,6 +1090,7 @@ Acceptance criteria:
 - Clock fit is measured and documented; corrected solve time is compared with a reference timer.
 - Disconnect produces a visible recoverable state.
 - Compatibility matrix is updated for every tested model and firmware.
+- On supported physical hardware, direct watch-to-cube operation is verified without a phone or internet, including airplane mode with Bluetooth manually enabled.
 
 ### M4 — Smart timing and solve reconstruction
 
@@ -1102,6 +1110,7 @@ Acceptance criteria:
 - Incomplete event streams are flagged.
 - Playback can seek to any recorded move.
 - Timing is compared against a trusted reference across multiple solves.
+- Smart timing, local move recording, reconstruction, and watch playback work without a phone or internet on supported hardware.
 
 ### M5 — Method analysis
 
@@ -1121,6 +1130,7 @@ Acceptance criteria:
 - Ambiguous or unsupported cases are marked for review rather than guessed.
 - Manual split edits persist and recalculate stage durations.
 - Roux and ZZ are clearly labeled as manual until their automatic analyzers pass.
+- Watch-side method selection, custom stage management, and supported split review/correction work without a phone or internet.
 
 ### M6 — Scramble recovery assistant
 
@@ -1137,6 +1147,7 @@ Acceptance criteria:
 - App only declares success when the actual state equals the target state.
 - Invalid states and unreliable connections are explained clearly.
 - A disconnect triggers a fresh state read before continuing.
+- Correction paths are generated locally on the watch without a phone, internet, or runtime download.
 
 ### M7 — Advanced statistics and phone companion
 
@@ -1155,6 +1166,7 @@ Acceptance criteria:
 - Exported data can be imported into a clean install with equivalent solve/move/split data.
 - Statistics agree between phone and watch.
 - Large solve histories remain responsive.
+- Watch-side Ao100 and other delivered statistics are calculated locally and remain available without a phone or internet.
 
 ### M8 — Release hardening
 
@@ -1170,7 +1182,7 @@ Acceptance criteria:
 - No known data-loss issue in the release test suite.
 - No critical/high-severity defects open.
 - BLE and timer behavior validated on actual supported watch hardware.
-- App works offline for core features.
+- Delivered watch workflows in section 2.2 work without a phone or internet; airplane-mode GAN checks use Bluetooth manually enabled and supported, verified hardware.
 - Privacy disclosure accurately reflects local data handling.
 - Third-party license obligations are fulfilled.
 
@@ -1261,6 +1273,7 @@ Do not rely exclusively on emulator tests. Real hardware tests are mandatory for
 - Room persistence → statistics.
 - Method analyzer → splits → solve review.
 - Watch-phone sync → duplicate-free imported records.
+- Offline watch workflows → local persistence → restart and offline review, without a phone or network service.
 
 ### 12.5 Device and lifecycle matrix
 
@@ -1270,6 +1283,7 @@ Test at minimum:
 - At least one newer supported Galaxy Watch model.
 - Supported Wear OS/API versions.
 - Phone paired and unpaired.
+- Airplane mode with Bluetooth off for manual workflows, and with Bluetooth manually enabled for supported GAN workflows.
 - Bluetooth on/off.
 - Permission granted/denied/revoked.
 - Screen on/off and ambient mode.
@@ -1289,6 +1303,8 @@ Test at minimum:
 8. Edit a split and verify all derived values update.
 9. Export, reinstall, and import data.
 10. Practice for 30 minutes and measure battery impact.
+11. Without a phone, use airplane mode to generate a scramble, time and save a manual solve, restart the app, and review its history and statistics.
+12. On supported physical hardware, manually enable Bluetooth in airplane mode and verify direct GAN connection, smart timing, recovery, reconstruction, and replay without internet or a phone; report any unavailable milestone separately.
 
 ### 12.7 Performance targets
 
@@ -1340,7 +1356,7 @@ Rules:
 ## 14. Privacy, security, and distribution
 
 - Core app requires no account.
-- Core timer and scramble functions require no internet.
+- Delivered watch practice workflows require no internet, phone, account, or remote service.
 - Do not collect analytics by default.
 - Keep cube identifiers local.
 - Export should be user-initiated.
@@ -1444,6 +1460,8 @@ The repository should include `AGENTS.md` with these rules:
 15. Do not claim a feature is complete until its acceptance criteria pass.
 16. Use csTimer as a behavioral reference for smart-cube workflows (pairing, MAC-assisted decryption where needed, scramble progress/correction, automatic method splits, reconstruction, and training modes); implement native UX and independently written code.
 17. Do not copy csTimer source code, assets, or branding. Review its GPL-3.0 license before considering any code reuse; behavioral inspiration alone does not authorize copying implementation.
+18. Keep delivered watch practice workflows usable offline and without a phone; bundle scramble and recovery logic and required resources locally, subject to license review.
+19. Verify airplane-mode behavior for relevant workflows; enable Bluetooth manually for supported GAN hardware tests and report unverified hardware separately.
 
 ### 15.2 Definition of done
 

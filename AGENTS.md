@@ -11,8 +11,11 @@ These instructions apply to the entire repository unless a more specific `AGENTS
 
 ## 2. Product priorities
 
-- Build a standalone-first 3×3 speedcubing app for Wear OS. The watch must not depend on the phone for core timing, scrambling, local history, or supported smart-cube operation.
-- Treat the phone companion as optional. Do not move essential watch workflows to the phone.
+- Build an offline-first, standalone-first 3×3 speedcubing app for Wear OS. Normal practice must work without internet or a phone, including in airplane mode; using a supported GAN cube in airplane mode requires Bluetooth to be enabled manually.
+- Keep timing, local scramble generation and diagrams, supported direct GAN BLE communication, scramble recovery, solve replay, method splits, statistics, history, sessions, settings, and custom methods usable on the watch offline as their milestones are delivered. The phone companion is optional and may provide richer views, not required functionality.
+- Bundle scramble generation and the recovery solver locally, subject to the specification's licensing and performance gates. Never require an online API, remote solver, phone, account, or downloaded-at-runtime resource for these workflows.
+- Persist solves, moves, scrambles, sessions, and settings locally; calculate statistics and personal bests locally. Use the Android monotonic clock for elapsed timing, not network or wall-clock time.
+- Keep any future cloud backup, online leaderboards, and internet-based updates optional and separate from offline practice. Do not add a backend or account without explicit approval.
 - Prioritize timing accuracy, cube-state correctness, BLE reliability, and data integrity over visual polish or feature breadth.
 - Keep the interface cute, friendly, and pastel where appropriate, but make the active timer high-contrast, legible, and distraction-free.
 - Use csTimer as a functional reference only. Do not copy its source code, assets, branding, or distinctive presentation. Review licensing before considering any code reuse.
@@ -56,6 +59,7 @@ These instructions apply to the entire repository unless a more specific `AGENTS
 - Do not mark a milestone or feature complete until its acceptance criteria are met and relevant tests pass.
 - After each meaningful change, run the narrowest relevant tests, then the broader build/test checks available in the repository.
 - If a build or test cannot be run because of missing hardware, SDKs, credentials, or environment setup, say exactly what was not verified. Never imply it passed.
+- Verify relevant workflows without internet and without a phone, including airplane mode with Bluetooth manually enabled for supported GAN devices. Separate automated results from real-hardware verification.
 - For BLE work, use captured protocol fixtures and automated tests where possible; clearly separate fixture validation from real-hardware validation.
 - Update documentation, compatibility notes, and decision records when behavior or architecture changes.
 - Keep changes focused and reviewable. Do not reformat or rewrite unrelated files.
