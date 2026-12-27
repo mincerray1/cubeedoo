@@ -1011,6 +1011,9 @@ Permission UX:
 ## 11. Milestones and delivery plan
 
 Milestones are ordered by risk. The GAN and TNoodle proof-of-concept work should begin early, even while the first timer UI is being developed.
+For a task-sized, dependency-ordered breakdown of these milestones, see
+[`DEVELOPMENT_PLAN.md`](./DEVELOPMENT_PLAN.md). This roadmap clarifies sequencing
+without changing the requirements or acceptance criteria below.
 
 ### M0 — Project setup and technical risk spike
 
