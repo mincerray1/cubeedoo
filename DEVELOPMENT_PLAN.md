@@ -28,14 +28,28 @@ application milestone is complete yet.
 **Maps to:** M0  
 **Depends on:** None
 
-- [ ] Create the Gradle project and module skeleton following the architecture
+- [x] Create the Gradle project and module skeleton following the architecture
   in `PROJECT_SPEC.md`.
 - [ ] Configure the Wear OS app, supported baseline, and Galaxy Watch 6-class
   emulator build.
-- [ ] Add a minimal launchable Compose watch screen and a basic automated test
+- [x] Add a minimal launchable Compose watch screen and a basic automated test
   setup.
-- [ ] Record initial architecture decisions in `docs/ADR/`.
-- [ ] Create a dependency/license inventory.
+- [x] Record initial architecture decisions in `docs/ADR/`.
+- [x] Create a dependency/license inventory.
+
+### Phase 0 evidence
+
+- Source skeleton: `app-wear` is present with Gradle Kotlin DSL configuration.
+- Architecture decisions: `docs/ADR/001-project-structure.md` and
+  `docs/ADR/002-ui-and-platform-baseline.md`.
+- Emulator baseline: `docs/EMULATOR.md`.
+- Dependency inventory: `docs/DEPENDENCY_LICENSES.md`.
+- Automated UI test source:
+  `app-wear/src/androidTest/.../CubeedooWatchScreenTest.kt`.
+
+Build, install, emulator launch, and the instrumentation test remain
+unverified until Java, the Android SDK, and `adb` are available. Do not mark
+the Phase 0 exit checks complete from source files alone.
 
 **Exit checks**
 
