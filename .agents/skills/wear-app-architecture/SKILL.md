@@ -7,7 +7,7 @@ description: Use when establishing modules, choosing dependency direction, addin
 
 Read `PROJECT_SPEC.md` sections 5 and 11 and the active phase in `DEVELOPMENT_PLAN.md` before making architectural decisions.
 
-- Match the architecture to the current milestone. The repository currently starts at Phase 0; do not build future feature modules before a concrete feature needs them.
+- Match the architecture to the active phase in `DEVELOPMENT_PLAN.md`; do not build future feature modules before a concrete feature needs them.
 - Keep core domain logic independent of Compose, Android lifecycle APIs, BLE, and Room where practical. Follow the dependency direction in the spec.
 - Prefer the smallest structure that protects a real boundary. Do not add generic frameworks, layers, interfaces, modules, or dependencies without a present use case.
 - Preserve offline-first, watch-standalone behavior. Do not make a phone, network service, account, or backend a prerequisite.

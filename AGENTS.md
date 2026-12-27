@@ -82,9 +82,10 @@ A change is done only when:
 5. Documentation is updated when the change affects setup, architecture, supported hardware, or user workflows.
 6. The final summary accurately distinguishes implemented, tested, hardware-verified, and still-pending work.
 
-## 9. Copilot agent support
+## 9. Agent skills
 
-- Use `.github/agents/cubeedoo-developer.agent.md` for focused implementation work in this repository.
-- For cube mathematics, orientation, scramble progress, GAN state mapping, or recovery changes, also follow `.github/skills/cube-state-integrity/SKILL.md`. It supplements this guidance and `PROJECT_SPEC.md`; it does not replace them.
-- For module boundaries, dependency direction, or other architectural decisions, follow `.github/skills/wear-app-architecture/SKILL.md`.
-- When adding or changing tests, follow `.github/skills/focused-testing/SKILL.md`.
+- The shared Agent Skills live in `.agents/skills/` and are the canonical source for all agents.
+- For focused implementation work in this repository, follow `.agents/skills/cubeedoo-developer/SKILL.md`.
+- For cube mathematics, orientation, scramble progress, GAN state mapping, or recovery changes, follow `.agents/skills/cube-state-integrity/SKILL.md`.
+- For module boundaries, dependency direction, or other architectural decisions, follow `.agents/skills/wear-app-architecture/SKILL.md`.
+- When adding or changing tests, follow `.agents/skills/focused-testing/SKILL.md`.
