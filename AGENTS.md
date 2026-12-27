@@ -53,6 +53,8 @@ These instructions apply to the entire repository unless a more specific `AGENTS
 
 ## 6. Implementation workflow
 
+- Use concise commit messages in lowercase with a usual prefix such as `docs`, `feat`, `fix`, `chore`, or `refactor`. Do not add AI attribution or co-author lines.
+- Never commit code unless the relevant build, automated tests, and lint checks pass. If an environment or hardware constraint prevents a check, report that clearly and do not commit the change; an unverified or failing check is not a successful build.
 - Work in the milestone order defined by `PROJECT_SPEC.md`, unless the user explicitly changes priorities.
 - Before coding, state the intended scope briefly and identify assumptions or specification gaps that could change the implementation.
 - Implement the smallest complete vertical slice that satisfies the current task. Avoid scaffolding large future features without a concrete need.
