@@ -73,6 +73,25 @@ the Phase 0 exit checks complete from source files alone.
 - [ ] Identify a candidate recovery solver and defer adoption until license,
   storage, and on-watch performance gates are evaluated.
 
+### Phase 1 preliminary evidence
+
+- TNoodle artifact and license research is recorded in
+  `docs/DEPENDENCY_LICENSES.md`. The candidate has not been integrated or
+  tested on Android; the offline generation and license exit checks remain open.
+- Android documents BLE central scanning and GATT client APIs in its
+  [BLE overview](https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview).
+  Its [permissions guidance](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions)
+  distinguishes Android 12+ nearby-device runtime permissions from older
+  location-related scanning requirements, and notes that `neverForLocation`
+  can filter some BLE beacons. The appropriate permission flow and discovery
+  behavior must be verified on the supported watch and cube.
+- No physical watch or GAN cube was accessible for discovery, connection, or
+  protocol testing in this session. No hardware compatibility is claimed.
+  The current app has no BLE implementation or Bluetooth permissions.
+- On 2026-12-31, `gradlew.bat --version` failed because Java was unavailable.
+  Android SDK and `adb` were also not found; build, emulator, instrumentation,
+  offline behavior, and device checks remain pending.
+
 **Exit checks**
 
 - TNoodle proof works without network access and its exact artifact/license is

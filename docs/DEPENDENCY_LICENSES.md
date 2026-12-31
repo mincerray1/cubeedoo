@@ -21,3 +21,31 @@ network, analytics, phone, or companion dependency is included in Phase 0.
 
 Before distribution, generate resolved dependency reports and verify transitive
 licenses against the actual Android SDK and Gradle dependency graph.
+
+## TNoodle candidate (not integrated)
+
+The candidate for an offline 3x3 proof is
+`org.worldcubeassociation.tnoodle:lib-scrambles:0.20.2`, published on
+[Maven Central](https://repo.maven.apache.org/maven2/org/worldcubeassociation/tnoodle/lib-scrambles/0.20.2/).
+The [published POM](https://repo.maven.apache.org/maven2/org/worldcubeassociation/tnoodle/lib-scrambles/0.20.2/lib-scrambles-0.20.2.pom)
+declares GPL v3.0, as does the
+[repository license](https://github.com/thewca/tnoodle-lib/blob/v0.20.2/LICENSE).
+The [official Android sample](https://github.com/thewca/tnoodle-samples/blob/master/tnoodle-android/build.gradle.kts)
+uses the same artifact, but its
+[build configuration](https://github.com/thewca/tnoodle-samples/blob/master/buildSrc/src/main/kotlin/dependencies/Versions.kt)
+uses version 0.17.0 and an older Android toolchain. It does not establish
+compatibility of 0.20.2 with this project's Wear OS configuration.
+
+The candidate's POM lists `lib-svglite` and `gwtexporter` as compile
+dependencies, and `scrambler-min2phase`, `scrambler-threephase`,
+`scrambler-sq12phase`, and `scrambler-fto3phase` as runtime dependencies.
+Gradle may use the richer published module metadata instead of the POM;
+the complete resolved graph, each transitive license, packaged resources, and
+Android compatibility remain unverified. The
+[upstream build configuration](https://github.com/thewca/tnoodle-lib/blob/v0.20.2/buildSrc/src/main/kotlin/configurations/Languages.kt)
+targets Java 8 bytecode; this is not a substitute for an Android build.
+
+GPL distribution obligations and the intended distribution model require
+review before release; this inventory is not legal advice. No dependency has
+been added. An offline on-watch generation proof, performance measurement,
+and release license review remain open.
