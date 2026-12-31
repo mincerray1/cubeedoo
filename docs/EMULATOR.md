@@ -34,5 +34,9 @@ gradlew.bat installDebug
 adb shell am start -n com.cubeedoo.wear/.MainActivity
 ```
 
-These commands could not be run in the repository environment because Java,
-Gradle, Android SDK variables, and `adb` were unavailable.
+## Validation
+
+On 2026-12-31, a round 432 x 432 Wear OS 4 / API 33 x86_64 AVD booted and
+passed `gradlew.bat connectedDebugAndroidTest` (one launch-screen test). The
+debug app and test APKs also built and `lintDebug` passed. This is emulator
+evidence only; no physical watch or GAN cube was tested.

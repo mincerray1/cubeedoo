@@ -15,16 +15,16 @@ Phase 0: a minimal launchable Wear OS project and test setup only.
 On Windows:
 
 ```text
+gradlew.bat assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
 gradlew.bat connectedDebugAndroidTest
-gradlew.bat assembleDebug
 ```
 
-The Compose launch-screen test runs on a connected Wear OS emulator or device.
+The Compose launch-screen test runs on a connected Wear OS emulator or device;
+the unit-test task currently has no test sources.
 
 The wrapper distribution is Gradle 8.10.2.
 
-The initial environment in this repository has no `java`, `gradle`, `adb`,
-`ANDROID_HOME`, or `ANDROID_SDK_ROOT`, so these commands cannot be validated
-until the Android toolchain is installed.
+The debug APK and instrumentation APK build, lint passes, and the launch-screen
+test has passed on a Wear OS 4 emulator. No physical watch has been tested.
 
 See `docs/EMULATOR.md` for the Galaxy Watch 6-class baseline.

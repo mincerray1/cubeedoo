@@ -7,9 +7,9 @@ still satisfy the applicable requirements and acceptance criteria there.
 
 ## Current starting point
 
-The repository currently contains the product specification and agent guidance,
-but no application source, Gradle build, or test suite. Begin with Phase 0; no
-application milestone is complete yet.
+The repository contains a minimal Wear OS application and build configuration.
+Phase 0 has emulator build and launch-test evidence; no product milestone is
+complete yet.
 
 ## How to use this plan
 
@@ -30,7 +30,7 @@ application milestone is complete yet.
 
 - [x] Create the Gradle project and module skeleton following the architecture
   in `PROJECT_SPEC.md`.
-- [ ] Configure the Wear OS app, supported baseline, and Galaxy Watch 6-class
+- [x] Configure the Wear OS app, supported baseline, and Galaxy Watch 6-class
   emulator build.
 - [x] Add a minimal launchable Compose watch screen and a basic automated test
   setup.
@@ -47,9 +47,10 @@ application milestone is complete yet.
 - Automated UI test source:
   `app-wear/src/androidTest/.../CubeedooWatchScreenTest.kt`.
 
-Build, install, emulator launch, and the instrumentation test remain
-unverified until Java, the Android SDK, and `adb` are available. Do not mark
-the Phase 0 exit checks complete from source files alone.
+On 2026-12-31, the debug and instrumentation APKs built and Android lint
+passed. The instrumentation launch test passed on a 432 x 432 Wear OS 4 / API
+33 emulator. The unit-test task had no test sources. Physical watch behavior
+remains unverified.
 
 **Exit checks**
 
@@ -88,9 +89,10 @@ the Phase 0 exit checks complete from source files alone.
 - No physical watch or GAN cube was accessible for discovery, connection, or
   protocol testing in this session. No hardware compatibility is claimed.
   The current app has no BLE implementation or Bluetooth permissions.
-- On 2026-12-31, `gradlew.bat --version` failed because Java was unavailable.
-  Android SDK and `adb` were also not found; build, emulator, instrumentation,
-  offline behavior, and device checks remain pending.
+- Initially `gradlew.bat --version` failed because Java was unavailable. The
+  subsequent Phase 0 evidence above records the toolchain and emulator checks
+  performed after setup; offline product workflows and physical-device checks
+  remain pending.
 
 **Exit checks**
 
