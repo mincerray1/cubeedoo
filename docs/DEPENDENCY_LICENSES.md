@@ -7,6 +7,7 @@ substitute for a Gradle dependency report or final release notice.
 |---|---|---|---|
 | Android Gradle Plugin | Android build | 8.7.3 | Apache License 2.0 |
 | Kotlin Gradle plugins | Kotlin compilation | 2.0.21 | Apache License 2.0 |
+| JUnit | JVM unit tests only | 4.13.2 | Eclipse Public License 1.0 |
 | AndroidX Activity Compose | Wear activity Compose integration | 1.9.3 | Apache License 2.0 |
 | AndroidX Compose BOM | Align Compose UI library versions | 2024.12.01 | Apache License 2.0 |
 | Wear Compose Foundation | Wear layout primitives | 1.4.0 | Apache License 2.0 |
@@ -18,6 +19,9 @@ substitute for a Gradle dependency report or final release notice.
 
 No TNoodle, cube-state, smart-cube protocol, BLE, Room, DataStore, Coroutines,
 network, analytics, phone, or companion dependency is included in Phase 0.
+JUnit is used for the Phase 1 notation module's tests and is not an app runtime
+dependency; its [published POM](https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom)
+declares the license above.
 
 Before distribution, generate resolved dependency reports and verify transitive
 licenses against the actual Android SDK and Gradle dependency graph.

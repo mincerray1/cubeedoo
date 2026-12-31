@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "cubeedoo"
 include(":app-wear")
+include(":core:cube-notation")

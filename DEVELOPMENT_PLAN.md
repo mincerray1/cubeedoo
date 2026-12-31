@@ -7,9 +7,9 @@ still satisfy the applicable requirements and acceptance criteria there.
 
 ## Current starting point
 
-The repository contains a minimal Wear OS application and build configuration.
-Phase 0 has emulator build and launch-test evidence; no product milestone is
-complete yet.
+The repository contains a minimal Wear OS application, build configuration, and
+a pure Kotlin notation parser. Phase 0 has emulator build and launch-test
+evidence; no product milestone is complete yet.
 
 ## How to use this plan
 
@@ -76,6 +76,9 @@ remains unverified.
 
 ### Phase 1 preliminary evidence
 
+- A pure Kotlin notation parser accepts the six face turns and their prime and
+  double suffixes, and rejects invalid tokens. Its JVM tests pass; it does not
+  generate scrambles or apply moves to a cube state.
 - TNoodle artifact and license research is recorded in
   `docs/DEPENDENCY_LICENSES.md`. The candidate has not been integrated or
   tested on Android; the offline generation and license exit checks remain open.
